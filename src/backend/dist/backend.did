@@ -1,0 +1,163 @@
+type UserProfile = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   name: text;
+   preferences: UserPreferences;
+   "principal": UserId;
+ };
+type UserPreferences = 
+ record {
+   preferredGemstones: vec Gemstone;
+   preferredMetals: vec Metal;
+   preferredOccasions: vec Occasion;
+ };
+type UserId = principal;
+type Timestamp = int;
+type ShippingAddress = 
+ record {
+   city: text;
+   country: text;
+   fullName: text;
+   state: text;
+   street: text;
+   zip: text;
+ };
+type ReviewId = nat;
+type Review = 
+ record {
+   comment: text;
+   createdAt: Timestamp;
+   id: ReviewId;
+   productId: ProductId;
+   rating: nat;
+   userId: UserId;
+   userName: text;
+ };
+type ProductId = nat;
+type ProductFilter = 
+ record {
+   category: opt Category;
+   collectionName: opt text;
+   gemstone: opt Gemstone;
+   isFeatured: opt bool;
+   isNew: opt bool;
+   maxPrice: opt nat;
+   metal: opt Metal;
+   minPrice: opt nat;
+   occasion: opt Occasion;
+ };
+type Product = 
+ record {
+   careInstructions: text;
+   category: Category;
+   collectionName: text;
+   description: text;
+   gemstone: Gemstone;
+   id: ProductId;
+   imageUrls: vec text;
+   isFeatured: bool;
+   isNew: bool;
+   materials: vec text;
+   metal: Metal;
+   name: text;
+   occasion: Occasion;
+   price: nat;
+   rating: float64;
+   reviewCount: nat;
+   stock: nat;
+ };
+type OrderStatus = 
+ variant {
+   cancelled;
+   delivered;
+   pending;
+   processing;
+   shipped;
+ };
+type OrderItem = 
+ record {
+   metalVariant: opt Metal;
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+   size: opt text;
+   unitPrice: nat;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   id: OrderId;
+   items: vec OrderItem;
+   shippingAddress: ShippingAddress;
+   status: OrderStatus;
+   stripePaymentIntentId: opt text;
+   total: nat;
+   userId: UserId;
+ };
+type Occasion = 
+ variant {
+   everyday;
+   gift;
+   luxury;
+   wedding;
+ };
+type Metal = 
+ variant {
+   gold;
+   platinum;
+   roseGold;
+   silver;
+ };
+type Gemstone = 
+ variant {
+   diamond;
+   emerald;
+   none;
+   ruby;
+   sapphire;
+ };
+type Category = 
+ variant {
+   bracelet;
+   earring;
+   necklace;
+   ring;
+ };
+type CartItem = 
+ record {
+   metalVariant: opt Metal;
+   productId: ProductId;
+   quantity: nat;
+   size: opt text;
+ };
+service : {
+  addProduct: (name: text, description: text, price: nat, category: Category,
+   metal: Metal, gemstone: Gemstone, occasion: Occasion, imageUrls: vec text,
+   stock: nat, isFeatured: bool, isNew: bool, collectionName: text,
+   materials: vec text, careInstructions: text) -> (ProductId);
+  addReview: (productId: ProductId, rating: nat, comment: text) -> (ReviewId);
+  addToWishlist: (productId: ProductId) -> (bool);
+  confirmOrder: (orderId: OrderId, paymentIntentId: text) -> (bool);
+  createPaymentIntent: (amountCents: nat) -> (text);
+  getCollections: () -> (vec text) query;
+  getFeaturedProducts: () -> (vec Product) query;
+  getNewArrivals: () -> (vec Product) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProductReviews: (productId: ProductId) -> (vec Review) query;
+  getProducts: (filter: opt ProductFilter) -> (vec Product) query;
+  getUserOrders: () -> (vec Order) query;
+  getUserProfile: () -> (UserProfile);
+  getWishlist: () -> (vec ProductId) query;
+  placeOrder: (items: vec CartItem, shippingAddress: ShippingAddress,
+   stripePaymentIntentId: opt text) -> (OrderId);
+  removeFromWishlist: (productId: ProductId) -> (bool);
+  removeProduct: (id: ProductId) -> (bool);
+  searchProducts: (term: text) -> (vec Product) query;
+  seedCatalogue: () -> ();
+  updateOrderStatus: (orderId: OrderId, status: OrderStatus) -> (bool);
+  updateProduct: (product: Product) -> (bool);
+  updateUserProfile: (name: text, email: text, preferences:
+   UserPreferences) -> (bool);
+}

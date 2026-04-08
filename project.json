@@ -1,0 +1,25 @@
+{
+  "overview": "Lumière Jewels is a luxury jewellery e-commerce platform with a cinematic, immersive aesthetic inspired by Cartier and Tiffany. Features a dark/gold glassmorphism design, smooth animations, and a premium shopping experience from browsing to checkout.",
+  "features": [
+    "Cinematic hero landing page with parallax scrolling",
+    "Shop with filters by price, metal, gemstone, and occasion",
+    "Product detail with zoom, 360-degree view, reviews, and recommendations",
+    "Slide-in cart drawer with Stripe checkout integration",
+    "User accounts with order history and wishlist",
+    "Dark royal / light luxury theme toggle",
+    "Smooth Framer Motion page transitions and micro-interactions",
+    "Mobile-first responsive design"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "jewellery",
+    "luxury",
+    "e-commerce",
+    "dark-theme",
+    "glassmorphism",
+    "framer-motion",
+    "stripe",
+    "3d-product"
+  ],
+  "last_updated": "2026-04-08T16:09:00.497Z"
+}
